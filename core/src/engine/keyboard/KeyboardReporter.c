@@ -1,8 +1,10 @@
 //
-// Created by 6gioc on 25. 10. 20..
+// Created by Gio Choi on 25. 10. 20.
 //
 
 #include "KeyboardReporter.h"
+
+#include <stddef.h>
 
 const uint8_t keyboardReportDesc[] = {
     // ===== Report ID 1: Boot Keyboard (8 bytes) =====
@@ -44,12 +46,12 @@ const uint8_t keyboardReportDesc[] = {
       0x75,0x01, 0x95, KEYBOARD_NKRO_BITS,
       0x81,0x02,               // Input (Data,Var,Abs)
       // 패딩(필요 시): 8배수 맞추기
-      #if (KBD_NKRO_BITS % 8) != 0
-        0x75, (uint8_t)(8 - (KBD_NKRO_BITS % 8)),
+      #if (KEYBOARD_NKRO_BITS % 8) != 0
+        0x75, (uint8_t)(8 - (KEYBOARD_NKRO_BITS % 8)),
         0x95, 0x01,
         0x81, 0x01,             // Input (Const,Array,Abs)
       #endif
     0xC0
 };
 
-const uint16_t keyboardReportDescSize = sizeof(keyboardReportDesc);
+const size_t keyboardReportDescSize = sizeof(keyboardReportDesc);

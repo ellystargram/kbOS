@@ -1,11 +1,12 @@
 //
-// Created by 6gioc on 25. 10. 20..
+// Created by Gio Choi on 25. 10. 20.
 //
 #pragma once
 
 #ifndef KBOS_KEYBOARDREPORTER_H
 #define KBOS_KEYBOARDREPORTER_H
 
+#include <stddef.h>
 #include <stdint.h>
 
 // Modifiers
@@ -268,6 +269,8 @@ typedef struct __attribute__((packed)) {
 #define KEYBOARD_NKRO_BITS   ( (KEYBOARD_NKRO_MAX_USAGE - KEYBOARD_NKRO_MIN_USAGE + 1) )
 #define KEYBOARD_NKRO_BYTES  ((KEYBOARD_NKRO_BITS + 7) / 8)
 
+#define KEYBOARD_REPORT_DESC_SIZE 90
+
 typedef struct __attribute__((packed)) {
     uint8_t mods; // E0~E7
     uint8_t bitmap[KEYBOARD_NKRO_BYTES]; // 0x04~0xA4 범위 비트필드
@@ -275,6 +278,6 @@ typedef struct __attribute__((packed)) {
 
 // Report Descriptor 바이트열/길이
 extern const uint8_t keyboardReportDesc[];
-extern const uint16_t keyboardReportDescSize;
+extern const size_t keyboardReportDescSize;
 
 #endif //KBOS_KEYBOARDREPORTER_H
