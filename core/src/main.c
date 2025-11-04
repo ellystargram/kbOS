@@ -25,6 +25,7 @@
 #include "usart.h"
 #include "usb_device.h"
 #include "gpio.h"
+#include "engine/display/Display.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -110,6 +111,7 @@ int main(void) {
 
     pinInit();
     keyscanInit();
+    displayInit();
 
     /* Start scheduler */
     osKernelStart();

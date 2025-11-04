@@ -41,6 +41,8 @@ add_executable(${CMAKE_PROJECT_NAME}
         core/src/engine/keyboard/KeyboardReporter.h
         core/src/layout/qwerty/qwerty.c
         core/src/layout/qwerty/qwerty.h
+        core/src/engine/display/Display.c
+        core/src/engine/display/Display.h
 )
 
 # Add STM32CubeMX generated sources
