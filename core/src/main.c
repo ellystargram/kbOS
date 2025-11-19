@@ -110,6 +110,7 @@ int main(void) {
 
     pinInit();
     keyscanInit();
+    keyboardReporterInit();
 
     /* Start scheduler */
     osKernelStart();

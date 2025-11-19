@@ -258,12 +258,19 @@
 #define KEYBOARD_RID_BOOT                0x01
 #define KEYBOARD_RID_NKRO                0x02
 
+enum KEYBOARD_REPORTER_MODE {
+    KEYBOARD_REPORTER_MODE_BOOT,
+    KEYBOARD_REPORTER_MODE_NKRO,
+    KEYBOARD_REPORTER_MODE_COUNT
+};
+
 // Boot(8B) 구조
 typedef struct __attribute__((packed)) {
     uint8_t modifiers; // E0~E7
     uint8_t reserved;
     uint8_t keys[6]; // 6KRO
 } KeyboardBootReport;
+extern KeyboardBootReport keyboardBootReport;
 
 // NKRO 비트맵: modifier 8bit + key bitmap
 #define KEYBOARD_NKRO_BITS   ( (KEYBOARD_NKRO_MAX_USAGE - KEYBOARD_NKRO_MIN_USAGE + 1) )
@@ -274,10 +281,16 @@ typedef struct __attribute__((packed)) {
 typedef struct __attribute__((packed)) {
     uint8_t mods; // E0~E7
     uint8_t bitmap[KEYBOARD_NKRO_BYTES]; // 0x04~0xA4 범위 비트필드
-} keyboardNKROReport;
+} KeyboardNKROReport;
+
+extern KeyboardNKROReport keyboardNKROReport;
 
 // Report Descriptor 바이트열/길이
 extern const uint8_t keyboardReportDesc[];
 extern const size_t keyboardReportDescSize;
+
+// Function Prototype
+extern void keyboardReporterInit(void);
+extern void keyboardReporterTask(void* arguments);
 
 #endif //KBOS_KEYBOARDREPORTER_H
